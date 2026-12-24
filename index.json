@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T18:44:27Z",
+  "updatedAt": "2026-12-24T18:51:34Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -103,28 +103,46 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "den-v1.0.1",
-            "versionCode": 2,
-            "versionName": "1.0.1",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
-            "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e",
-            "sizeBytes": null,
-            "publishedAt": null,
-            "minSdk": null,
-            "changelog": []
+            "tag": "den-v1.1.0",
+            "versionCode": 3,
+            "versionName": "1.1.0",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.1.0/app-release.apk",
+            "sha256": "e393d2c5a2febebbfdb64bc634f4028ff0aa5f6a74f88860b8bd01fedbade52d",
+            "sizeBytes": 1321485,
+            "publishedAt": "2026-12-24T18:51:06Z",
+            "minSdk": 26,
+            "changelog": [
+              "Новый формат `index.json` v2: каналы `stable`/`beta`, история релизов, метаданные приложений и иконки. Старые плоские поля поддерживаются.",
+              "`index.json` читается напрямую с raw-URL с `ETag`/`If-None-Match`; последний корректный индекс сохраняется локально для офлайн-режима.",
+              "Разделы «Есть обновления», «Установлено», «Можно установить»; обновление `den` показывается первым.",
+              "Компактные строки для установленных приложений и расширенные карточки обновлений с размером, датой и списком изменений.",
+              "Подробная панель приложения: `packageName`, `versionCode`, SHA-256 с копированием, полный changelog, переключатель канала и история версий с ручной установкой."
+            ]
           },
-          "history": []
+          "history": [
+            {
+              "tag": "den-v1.0.1",
+              "versionCode": 2,
+              "versionName": "1.0.1",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
+              "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e",
+              "sizeBytes": null,
+              "publishedAt": null,
+              "minSdk": null,
+              "changelog": []
+            }
+          ]
         },
         "beta": {
           "latest": null,
           "history": []
         }
       },
-      "tag": "den-v1.0.1",
-      "versionCode": 2,
-      "versionName": "1.0.1",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
-      "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e"
+      "tag": "den-v1.1.0",
+      "versionCode": 3,
+      "versionName": "1.1.0",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.1.0/app-release.apk",
+      "sha256": "e393d2c5a2febebbfdb64bc634f4028ff0aa5f6a74f88860b8bd01fedbade52d"
     },
     "com.wolfloveanime.timetable": {
       "name": "TimeTable",
