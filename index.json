@@ -27,6 +27,13 @@
       "versionName": "1.0.1",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
       "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e"
+    },
+    "com.asdoi.timetable": {
+      "tag": "v1.8.0",
+      "versionCode": 287,
+      "versionName": "1.8.0",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.0/TimeTable-v1.8.0.apk",
+      "sha256": "44087b517cdcc5069b61e8541d250d6d1a2d6bcb42382e7c0d9eca49ce848c76"
     }
   }
 }
