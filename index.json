@@ -1,6 +1,32 @@
 {
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-24T18:43:15Z",
   "apps": {
     "ru.anicli.android": {
+      "name": "AniCLI",
+      "summary": "Аниме в терминале и на Android",
+      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/ru.anicli.android.png",
+      "defaultChannel": "stable",
+      "channels": {
+        "stable": {
+          "latest": {
+            "tag": "android-v1.2.6",
+            "versionCode": 15,
+            "versionName": "1.2.6",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.6/app-release.apk",
+            "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d",
+            "sizeBytes": null,
+            "publishedAt": null,
+            "minSdk": null,
+            "changelog": []
+          },
+          "history": []
+        },
+        "beta": {
+          "latest": null,
+          "history": []
+        }
+      },
       "tag": "android-v1.2.6",
       "versionCode": 15,
       "versionName": "1.2.6",
@@ -8,6 +34,30 @@
       "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d"
     },
     "com.ultra.musicplayer": {
+      "name": "Ultra Music",
+      "summary": "Музыкальный плеер",
+      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/com.ultra.musicplayer.png",
+      "defaultChannel": "stable",
+      "channels": {
+        "stable": {
+          "latest": {
+            "tag": "v1.1.0",
+            "versionCode": 14,
+            "versionName": "1.1.0",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.1.0/UltraMusic-v1.1.0.apk",
+            "sha256": "c55c1471371e82554a8cf6d53cee8e4063f692118331d43736434d0df9b27a34",
+            "sizeBytes": null,
+            "publishedAt": null,
+            "minSdk": null,
+            "changelog": []
+          },
+          "history": []
+        },
+        "beta": {
+          "latest": null,
+          "history": []
+        }
+      },
       "tag": "v1.1.0",
       "versionCode": 14,
       "versionName": "1.1.0",
@@ -15,6 +65,30 @@
       "sha256": "c55c1471371e82554a8cf6d53cee8e4063f692118331d43736434d0df9b27a34"
     },
     "com.ultra.videoplayer": {
+      "name": "Ultra Video",
+      "summary": "Видеоплеер",
+      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/com.ultra.videoplayer.png",
+      "defaultChannel": "stable",
+      "channels": {
+        "stable": {
+          "latest": {
+            "tag": "video-v1.0.4",
+            "versionCode": 6,
+            "versionName": "1.0.4",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.4/UltraVideo-v1.0.4.apk",
+            "sha256": "49397abcb8dbe4c70beb49105846c3d9f753c3a7b58ace308c23b84d69f2d5ca",
+            "sizeBytes": null,
+            "publishedAt": null,
+            "minSdk": null,
+            "changelog": []
+          },
+          "history": []
+        },
+        "beta": {
+          "latest": null,
+          "history": []
+        }
+      },
       "tag": "video-v1.0.4",
       "versionCode": 6,
       "versionName": "1.0.4",
@@ -22,18 +96,66 @@
       "sha256": "49397abcb8dbe4c70beb49105846c3d9f753c3a7b58ace308c23b84d69f2d5ca"
     },
     "com.wolfloveanime.den": {
+      "name": "den",
+      "summary": "Обновления приложений из den-releases",
+      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/com.wolfloveanime.den.png",
+      "defaultChannel": "stable",
+      "channels": {
+        "stable": {
+          "latest": {
+            "tag": "den-v1.0.1",
+            "versionCode": 2,
+            "versionName": "1.0.1",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
+            "sha256": "94f36567f9e1993611b92c3b21c97736f82107f1c2bd5aa9af4b95152b36c5a1",
+            "sizeBytes": null,
+            "publishedAt": null,
+            "minSdk": null,
+            "changelog": []
+          },
+          "history": []
+        },
+        "beta": {
+          "latest": null,
+          "history": []
+        }
+      },
       "tag": "den-v1.0.1",
       "versionCode": 2,
       "versionName": "1.0.1",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
-      "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e"
+      "sha256": "94f36567f9e1993611b92c3b21c97736f82107f1c2bd5aa9af4b95152b36c5a1"
     },
     "com.wolfloveanime.timetable": {
+      "name": "TimeTable",
+      "summary": "Расписание, домашние задания и заметки",
+      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/com.wolfloveanime.timetable.png",
+      "defaultChannel": "stable",
       "tag": "v1.8.1",
       "versionCode": 288,
       "versionName": "1.8.1",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.1/TimeTable-v1.8.1.apk",
-      "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e"
+      "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e",
+      "channels": {
+        "stable": {
+          "latest": {
+            "tag": "v1.8.1",
+            "versionCode": 288,
+            "versionName": "1.8.1",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.1/TimeTable-v1.8.1.apk",
+            "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e",
+            "sizeBytes": 4299404,
+            "publishedAt": "2026-12-24T12:07:58Z",
+            "minSdk": 21,
+            "changelog": []
+          },
+          "history": []
+        },
+        "beta": {
+          "latest": null,
+          "history": []
+        }
+      }
     }
   }
 }

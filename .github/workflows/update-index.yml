@@ -1,125 +1,401 @@
 name: Update index.json
 
 on:
-  release:
-    types: [published]
   repository_dispatch:
-    types: [app-released]
+    types: [update-index]
+  release:
+    types: [deleted]
 
 permissions:
   contents: write
 
+# Fixed queue: never cancel an in-flight index update; events are processed
+# one at a time and each run commits the latest state from main.
 concurrency:
   group: update-index
   cancel-in-progress: false
 
 jobs:
   update-index:
+    if: github.event_name == 'repository_dispatch' && github.event.action == 'update-index'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Resolve release metadata
+      - name: Validate payload and update index.json atomically
         env:
-          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime
+          import json
+          import os
+          import pathlib
+          import re
+
+          def fail(message):
+              raise SystemExit(f"::error::{message}")
+
+          raw_payload = os.environ.get("CLIENT_PAYLOAD", "").strip()
+          if not raw_payload:
+              fail("Missing repository_dispatch client_payload")
+          try:
+              payload = json.loads(raw_payload)
+          except json.JSONDecodeError as exc:
+              fail(f"client_payload is not valid JSON: {exc}")
+          if not isinstance(payload, dict):
+              fail("client_payload must be a JSON object")
+
+          def required_string(obj, key, label):
+              value = obj.get(key)
+              if not isinstance(value, str) or not value.strip():
+                  fail(f"Missing required field: {label}")
+              return value.strip()
+
+          def optional_positive_int(obj, key, label, required=False):
+              if key not in obj:
+                  if required:
+                      fail(f"Missing required field: {label}")
+                  return None
+              value = obj.get(key)
+              if value is None:
+                  return None
+              if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                  fail(f"{label} must be a positive integer or null")
+              return value
+
+          package_name = required_string(payload, "packageName", "packageName")
+          if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+", package_name):
+              fail(f"Invalid packageName: {package_name}")
+
+          channel = required_string(payload, "channel", "channel")
+          if channel not in ("stable", "beta"):
+              fail("channel must be 'stable' or 'beta'")
+
+          name = required_string(payload, "name", "name")
+          summary_raw = required_string(payload, "summary", "summary")
+          summary = " ".join(part.strip() for part in summary_raw.splitlines() if part.strip())
+          if not summary:
+              fail("summary must not be empty")
+
+          default_channel = required_string(payload, "defaultChannel", "defaultChannel")
+          if default_channel not in ("stable", "beta"):
+              fail("defaultChannel must be 'stable' or 'beta'")
+
+          icon_url = required_string(payload, "iconUrl", "iconUrl")
+          expected_icon_prefix = (
+              "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/"
+          )
+          if icon_url != f"{expected_icon_prefix}{package_name}.png":
+              fail(f"iconUrl must be {expected_icon_prefix}{package_name}.png")
+
+          release_raw = payload.get("release")
+          if release_raw is None:
+              # Accept the old flat shape as well, while still validating every
+              # field and writing only whitelisted data into index.json.
+              release_raw = payload
+          if not isinstance(release_raw, dict):
+              fail("release must be a JSON object")
+
+          tag = required_string(release_raw, "tag", "release.tag")
+          version_name = required_string(release_raw, "versionName", "release.versionName")
+          apk_url = required_string(release_raw, "apkUrl", "release.apkUrl")
+          if not apk_url.startswith("https://github.com/"):
+              fail("apkUrl must start with https://github.com/")
+
+          sha256 = required_string(release_raw, "sha256", "release.sha256")
+          if not re.fullmatch(r"[0-9a-f]{64}", sha256):
+              fail("sha256 must be exactly 64 lowercase hex characters")
+
+          version_code = optional_positive_int(
+              release_raw, "versionCode", "release.versionCode", required=True
+          )
+          size_bytes = optional_positive_int(
+              release_raw, "sizeBytes", "release.sizeBytes", required=True
+          )
+          min_sdk = optional_positive_int(
+              release_raw, "minSdk", "release.minSdk", required=False
+          )
+
+          published_at = release_raw.get("publishedAt")
+          if published_at is not None:
+              if not isinstance(published_at, str) or not re.fullmatch(
+                  r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z", published_at
+              ):
+                  fail("publishedAt must be ISO-8601 UTC ending with Z or null")
+              try:
+                  datetime.datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+              except ValueError:
+                  fail("publishedAt is not a valid ISO-8601 timestamp")
+
+          changelog_raw = release_raw.get("changelog", [])
+          if changelog_raw is None:
+              changelog_raw = []
+          if not isinstance(changelog_raw, list):
+              fail("changelog must be an array of strings")
+          changelog = []
+          for entry in changelog_raw:
+              if not isinstance(entry, str):
+                  fail("changelog entries must be strings")
+              line = entry.strip()
+              if line:
+                  changelog.append(line)
+          changelog = changelog[:5]
+
+          release = {
+              "tag": tag,
+              "versionCode": version_code,
+              "versionName": version_name,
+              "apkUrl": apk_url,
+              "sha256": sha256,
+              "sizeBytes": size_bytes,
+              "publishedAt": published_at,
+              "minSdk": min_sdk,
+              "changelog": changelog,
+          }
+
+          index_path = pathlib.Path("index.json")
+          if index_path.is_file():
+              try:
+                  index = json.loads(index_path.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as exc:
+                  fail(f"Existing index.json is invalid JSON: {exc}")
+              if not isinstance(index, dict):
+                  fail("Existing index.json must be a JSON object")
+          else:
+              index = {"schemaVersion": 2, "updatedAt": None, "apps": {}}
+
+          apps = index.get("apps")
+          if not isinstance(apps, dict):
+              apps = {}
+
+          existing_app = apps.get(package_name)
+          if not isinstance(existing_app, dict):
+              existing_app = {}
+
+          def release_from_legacy(app_obj):
+              tag_value = app_obj.get("tag")
+              code_value = app_obj.get("versionCode")
+              name_value = app_obj.get("versionName")
+              url_value = app_obj.get("apkUrl")
+              sha_value = app_obj.get("sha256")
+              if (
+                  isinstance(tag_value, str)
+                  and tag_value.strip()
+                  and isinstance(code_value, int)
+                  and not isinstance(code_value, bool)
+                  and code_value > 0
+                  and isinstance(name_value, str)
+                  and name_value.strip()
+                  and isinstance(url_value, str)
+                  and url_value.startswith("https://github.com/")
+                  and isinstance(sha_value, str)
+                  and re.fullmatch(r"[0-9a-f]{64}", sha_value)
+              ):
+                  return {
+                      "tag": tag_value.strip(),
+                      "versionCode": code_value,
+                      "versionName": name_value.strip(),
+                      "apkUrl": url_value.strip(),
+                      "sha256": sha_value,
+                      "sizeBytes": app_obj.get("sizeBytes") if isinstance(app_obj.get("sizeBytes"), int) else None,
+                      "publishedAt": app_obj.get("publishedAt") if isinstance(app_obj.get("publishedAt"), str) else None,
+                      "minSdk": app_obj.get("minSdk") if isinstance(app_obj.get("minSdk"), int) else None,
+                      "changelog": app_obj.get("changelog") if isinstance(app_obj.get("changelog"), list) else [],
+                  }
+              return None
+
+          legacy_latest = release_from_legacy(existing_app)
+
+          channels = existing_app.get("channels")
+          if not isinstance(channels, dict):
+              channels = {}
+
+          def normalize_channel(channel_obj, fallback_latest=None):
+              if not isinstance(channel_obj, dict):
+                  channel_obj = {}
+              latest = channel_obj.get("latest")
+              if not isinstance(latest, dict):
+                  latest = fallback_latest
+              history = channel_obj.get("history")
+              if not isinstance(history, list):
+                  history = []
+              history = [item for item in history if isinstance(item, dict)]
+              return {"latest": latest, "history": history}
+
+          stable_channel = normalize_channel(channels.get("stable"), legacy_latest)
+          beta_channel = normalize_channel(channels.get("beta"))
+          channels = {"stable": stable_channel, "beta": beta_channel}
+
+          target_channel = channels[channel]
+          current_latest = target_channel.get("latest")
+          current_code = 0
+          if isinstance(current_latest, dict):
+              code_value = current_latest.get("versionCode")
+              if isinstance(code_value, int) and not isinstance(code_value, bool):
+                  current_code = code_value
+
+          if current_code >= version_code:
+              print(
+                  f"Skip {package_name}/{channel}: incoming versionCode={version_code} "
+                  f"is not newer than current versionCode={current_code}"
+              )
+              raise SystemExit(0)
+
+          previous_latest = current_latest if isinstance(current_latest, dict) else None
+          candidates = []
+          if previous_latest is not None:
+              candidates.append(previous_latest)
+          candidates.extend(target_channel.get("history", []))
+
+          history = []
+          seen_codes = set()
+          for item in candidates:
+              if not isinstance(item, dict):
+                  continue
+              item_code = item.get("versionCode")
+              if not isinstance(item_code, int) or isinstance(item_code, bool):
+                  continue
+              if item_code == version_code or item_code in seen_codes:
+                  continue
+              seen_codes.add(item_code)
+              history.append(item)
+          history = history[:3]
+
+          target_channel["latest"] = release
+          target_channel["history"] = history
+
+          updated_app = {
+              "name": name,
+              "summary": summary,
+              "iconUrl": icon_url,
+              "defaultChannel": default_channel,
+              "channels": channels,
+          }
+
+          stable_latest = channels["stable"].get("latest")
+          mirror_source = stable_latest if isinstance(stable_latest, dict) else None
+          if mirror_source is not None:
+              updated_app["tag"] = mirror_source.get("tag", "")
+              updated_app["versionCode"] = mirror_source.get("versionCode", 0)
+              updated_app["versionName"] = mirror_source.get("versionName", "")
+              updated_app["apkUrl"] = mirror_source.get("apkUrl", "")
+              updated_app["sha256"] = mirror_source.get("sha256", "")
+          elif any(key in existing_app for key in ("tag", "versionCode", "versionName", "apkUrl", "sha256")):
+              for key in ("tag", "versionCode", "versionName", "apkUrl", "sha256"):
+                  if key in existing_app:
+                      updated_app[key] = existing_app[key]
+
+          apps[package_name] = updated_app
+          index["schemaVersion"] = 2
+          index["apps"] = apps
+          index["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          tmp_path = pathlib.Path("index.json.tmp")
+          tmp_path.write_text(
+              json.dumps(index, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          validated = json.loads(tmp_path.read_text(encoding="utf-8"))
+          if not isinstance(validated, dict) or validated.get("schemaVersion") != 2:
+              fail("Refusing to replace index.json: temporary file failed validation")
+          os.replace(tmp_path, index_path)
+          print(
+              f"Updated {package_name}/{channel} to {version_name} ({version_code}); "
+              f"history={len(history)}"
+          )
+          PY
+
+      - name: Commit index.json only when it changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          if git diff --cached --quiet; then
+            echo "index.json is unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore: update index.json"
+          git push origin HEAD:main
+
+  remove-app:
+    if: github.event_name == 'release' && github.event.action == 'deleted'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Remove app entry for deleted release
+        env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-          PKG_NAME: ${{ github.event.client_payload.packageName }}
-          TAG_NAME: ${{ github.event.client_payload.tag }}
-          VERSION_CODE: ${{ github.event.client_payload.versionCode }}
-          VERSION_NAME: ${{ github.event.client_payload.versionName }}
-          APK_URL: ${{ github.event.client_payload.apkUrl }}
-          APK_SHA256: ${{ github.event.client_payload.sha256 }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
-          if [ "$EVENT_NAME" = "release" ]; then
-            TAG="$RELEASE_TAG"
-            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" > release.json
-
-            UPDATE_URL=$(jq -r '.assets[] | select(.name == "update.json") | .browser_download_url' release.json | head -n1)
-            if [ -n "${UPDATE_URL:-}" ] && [ "$UPDATE_URL" != "null" ]; then
-              curl -fsSL "$UPDATE_URL" -o update.json
-              PKG_NAME=$(jq -r '.applicationId // empty' update.json)
-              VERSION_CODE=$(jq -r '.versionCode // empty' update.json)
-              VERSION_NAME=$(jq -r '.versionName // empty' update.json)
-              APK_SHA256=$(jq -r '.sha256 // empty' update.json)
-              APK_ASSET=$(jq -r '.apkAsset // empty' update.json)
-            fi
-
-            if [ -z "${APK_ASSET:-}" ]; then
-              APK_ASSET=$(jq -r '[.assets[] | select(.name | endswith(".apk"))] | (map(select(.name == "app-release.apk")) + .)[0].name // empty' release.json)
-            fi
-
-            APK_URL=$(jq -r --arg name "$APK_ASSET" '[.assets[] | select(.name == $name) | .browser_download_url][0] // empty' release.json)
-
-            if [ -z "${APK_SHA256:-}" ]; then
-              APK_SHA256=$(jq -r --arg name "$APK_ASSET" '([.assets[] | select(.name == $name) | .digest // empty][0] // "") | sub("^sha256:"; "")' release.json)
-            fi
-
-            if [ -z "${APK_SHA256:-}" ]; then
-              SUMS_URL=$(jq -r '.assets[] | select(.name == "SHA256SUMS") | .browser_download_url' release.json | head -n1)
-              if [ -n "${SUMS_URL:-}" ] && [ "$SUMS_URL" != "null" ]; then
-                APK_SHA256=$(curl -fsSL "$SUMS_URL" | awk -v f="$APK_ASSET" '$2 == f { print $1; exit }')
-              fi
-            fi
-
-            TAG_NAME="$TAG"
-          fi
-
-          for name in PKG_NAME TAG_NAME VERSION_CODE VERSION_NAME APK_URL APK_SHA256; do
-            value="${!name:-}"
-            if [ -z "$value" ]; then
-              echo "::error::Missing required field: $name"
-              exit 1
-            fi
-          done
-
-          if ! [[ "$VERSION_CODE" =~ ^[0-9]+$ ]]; then
-            echo "::error::Invalid versionCode: $VERSION_CODE"
+          if [ -z "${RELEASE_TAG:-}" ]; then
+            echo "::error::Missing release tag"
             exit 1
           fi
 
-          {
-            echo "PKG_NAME=$PKG_NAME"
-            echo "TAG_NAME=$TAG_NAME"
-            echo "VERSION_CODE=$VERSION_CODE"
-            echo "VERSION_NAME=$VERSION_NAME"
-            echo "APK_URL=$APK_URL"
-            echo "APK_SHA256=$APK_SHA256"
-          } >> "$GITHUB_ENV"
-
-      - name: Update app entry safely
-        run: |
-          set -euo pipefail
-          [ -f index.json ] || echo '{"apps":{}}' > index.json
-
-          CURRENT_CODE=$(jq -r --arg pkg "$PKG_NAME" '.apps[$pkg].versionCode // 0' index.json)
-          if [ "$VERSION_CODE" -lt "$CURRENT_CODE" ]; then
-            echo "Skip downgrade for $PKG_NAME: incoming=$VERSION_CODE < current=$CURRENT_CODE"
+          if [ ! -f index.json ]; then
+            echo "No index.json; nothing to remove"
             exit 0
           fi
 
-          jq --arg pkg "$PKG_NAME" \
-             --arg tag "$TAG_NAME" \
-             --argjson code "$VERSION_CODE" \
-             --arg ver "$VERSION_NAME" \
-             --arg url "$APK_URL" \
-             --arg sha "$APK_SHA256" \
-             '.apps[$pkg] = {
-               tag: $tag,
-               versionCode: $code,
-               versionName: $ver,
-               apkUrl: $url,
-               sha256: $sha
-             }' index.json > index.json.tmp
-          mv index.json.tmp index.json
+          RELEASE_TAG="$RELEASE_TAG" python - <<'PY'
+          import datetime
+          import json
+          import os
+          import pathlib
+
+          tag = os.environ["RELEASE_TAG"]
+          path = pathlib.Path("index.json")
+          index = json.loads(path.read_text(encoding="utf-8"))
+          apps = index.get("apps") if isinstance(index, dict) else None
+          if not isinstance(apps, dict):
+              print("No apps object in index.json; nothing to remove")
+              raise SystemExit(0)
+
+          matches = []
+          for package_name, app in apps.items():
+              if not isinstance(app, dict):
+                  continue
+              matched = app.get("tag") == tag
+              channels = app.get("channels")
+              if isinstance(channels, dict):
+                  for channel in channels.values():
+                      if not isinstance(channel, dict):
+                          continue
+                      latest = channel.get("latest")
+                      if isinstance(latest, dict) and latest.get("tag") == tag:
+                          matched = True
+                          break
+              if matched:
+                  matches.append(package_name)
+
+          if not matches:
+              print(f"No app points to release {tag}; nothing to remove")
+              raise SystemExit(0)
+
+          for package_name in matches:
+              apps.pop(package_name, None)
+              print(f"Removed {package_name}")
+          index["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          tmp = pathlib.Path("index.json.tmp")
+          tmp.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          json.loads(tmp.read_text(encoding="utf-8"))
+          os.replace(tmp, path)
+          PY
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json
-          git diff --cached --quiet && exit 0
-          git commit -m "chore: update ${PKG_NAME} to ${VERSION_NAME} (${VERSION_CODE})"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "chore: remove app for deleted release ${RELEASE_TAG}"
           git push origin HEAD:main
