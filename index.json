@@ -22,11 +22,11 @@
       "sha256": "9c8e16032b9d95e2939d672c0ba09a0bba13e8db00b3ce283afa54f9cef3d060"
     },
     "com.ultra.videoplayer": {
-      "tag": "video-v1.0.1",
-      "versionCode": 3,
-      "versionName": "1.0.1",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.1/UltraVideo-v1.0.1.apk",
-      "sha256": "7aa59f7202e32be03f1b30e3e1c85c2696e7dba21382cfa4f9cc6d87df74a427"
+      "tag": "video-v1.0.2",
+      "versionCode": 4,
+      "versionName": "1.0.2",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.2/UltraVideo-v1.0.2.apk",
+      "sha256": "27209455ca196e65f53411ffea040f29bae6115e1e1e65ce4725659110224209"
     }
   }
 }
