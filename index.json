@@ -34,6 +34,13 @@
       "versionName": "1.8.0",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.0/TimeTable-v1.8.0.apk",
       "sha256": "44087b517cdcc5069b61e8541d250d6d1a2d6bcb42382e7c0d9eca49ce848c76"
+    },
+    "com.wolfloveanime.timetable": {
+      "tag": "v1.8.1",
+      "versionCode": 288,
+      "versionName": "1.8.1",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.1/TimeTable-v1.8.1.apk",
+      "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e"
     }
   }
 }
