@@ -1,3 +1,11 @@
 {
-  "apps": {}
+  "apps": {
+    "ru.anicli.android": {
+      "tag": "android-v1.2.6",
+      "versionCode": 15,
+      "versionName": "1.2.6",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.6/app-release.apk",
+      "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d"
+    }
+  }
 }
