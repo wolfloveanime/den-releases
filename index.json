@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T18:43:15Z",
+  "updatedAt": "2026-12-24T18:44:27Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -107,7 +107,7 @@
             "versionCode": 2,
             "versionName": "1.0.1",
             "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
-            "sha256": "94f36567f9e1993611b92c3b21c97736f82107f1c2bd5aa9af4b95152b36c5a1",
+            "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e",
             "sizeBytes": null,
             "publishedAt": null,
             "minSdk": null,
@@ -124,7 +124,7 @@
       "versionCode": 2,
       "versionName": "1.0.1",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.0.1/app-release.apk",
-      "sha256": "94f36567f9e1993611b92c3b21c97736f82107f1c2bd5aa9af4b95152b36c5a1"
+      "sha256": "83b554c69825654fb615e8e606ac1cea31217ecbb32922208992e044df4f973e"
     },
     "com.wolfloveanime.timetable": {
       "name": "TimeTable",
