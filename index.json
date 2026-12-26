@@ -4,7 +4,7 @@
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
-      "summary": "Аниме в терминале и на Android",
+      "summary": "Аниме на Android",
       "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/ru.anicli.android.png",
       "defaultChannel": "stable",
       "channels": {
@@ -143,37 +143,6 @@
       "versionName": "1.1.0",
       "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/den-v1.1.0/app-release.apk",
       "sha256": "e393d2c5a2febebbfdb64bc634f4028ff0aa5f6a74f88860b8bd01fedbade52d"
-    },
-    "com.wolfloveanime.timetable": {
-      "name": "TimeTable",
-      "summary": "Расписание, домашние задания и заметки",
-      "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/com.wolfloveanime.timetable.png",
-      "defaultChannel": "stable",
-      "tag": "v1.8.1",
-      "versionCode": 288,
-      "versionName": "1.8.1",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.1/TimeTable-v1.8.1.apk",
-      "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e",
-      "channels": {
-        "stable": {
-          "latest": {
-            "tag": "v1.8.1",
-            "versionCode": 288,
-            "versionName": "1.8.1",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.8.1/TimeTable-v1.8.1.apk",
-            "sha256": "a8999ffdb9a663d4eaa523219c814817cfd0307b8dae0fb0eb42b4e82924b90e",
-            "sizeBytes": 4299404,
-            "publishedAt": "2026-12-24T12:07:58Z",
-            "minSdk": 21,
-            "changelog": []
-          },
-          "history": []
-        },
-        "beta": {
-          "latest": null,
-          "history": []
-        }
-      }
     },
     "com.ultra.sudoku": {
       "name": "Судоку",
