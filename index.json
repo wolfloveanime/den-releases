@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T07:32:04Z",
+  "updatedAt": "2026-12-27T07:46:24Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -205,23 +205,36 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "v1.0.2",
-            "versionCode": 4,
-            "versionName": "1.0.2",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.0.2/SakuraKitsune-v1.0.2.apk",
-            "sha256": "686cc89e3a0210f6005b09509551248b713ba8efb170414e68a5eeb3d134d58e",
-            "sizeBytes": 1460284,
-            "publishedAt": "2026-12-27T07:31:48Z",
+            "tag": "v1.0.3",
+            "versionCode": 5,
+            "versionName": "1.0.3",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.0.3/SakuraKitsune-v1.0.3.apk",
+            "sha256": "6a834aeac449d61e2e9c34fa3c907c255adbcf96b05e8c9ee774c86b75445b4b",
+            "sizeBytes": 1460280,
+            "publishedAt": "2026-12-27T07:46:09Z",
             "minSdk": 26,
             "changelog": [
-              "Кампания из рукописных глав по 12 уровней и бесконечные новые главы после 36-го уровня",
-              "Цели уровней, звёзды 1–3 и бонус за оставшиеся ходы",
-              "Экономика: монеты, лепестки, бустеры перед уровнем и награды за прохождение",
-              "Магазин коллекции, 14 достижений и сундуки за звёзды",
-              "Главное меню, карта глав с туманом, экраны подготовки, результата и наград"
+              "Исправлен вылет при выборе уровня в кампании"
             ]
           },
           "history": [
+            {
+              "tag": "v1.0.2",
+              "versionCode": 4,
+              "versionName": "1.0.2",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.0.2/SakuraKitsune-v1.0.2.apk",
+              "sha256": "686cc89e3a0210f6005b09509551248b713ba8efb170414e68a5eeb3d134d58e",
+              "sizeBytes": 1460284,
+              "publishedAt": "2026-12-27T07:31:48Z",
+              "minSdk": 26,
+              "changelog": [
+                "Кампания из рукописных глав по 12 уровней и бесконечные новые главы после 36-го уровня",
+                "Цели уровней, звёзды 1–3 и бонус за оставшиеся ходы",
+                "Экономика: монеты, лепестки, бустеры перед уровнем и награды за прохождение",
+                "Магазин коллекции, 14 достижений и сундуки за звёзды",
+                "Главное меню, карта глав с туманом, экраны подготовки, результата и наград"
+              ]
+            },
             {
               "tag": "v1.0.1",
               "versionCode": 3,
@@ -256,11 +269,11 @@
           "history": []
         }
       },
-      "tag": "v1.0.2",
-      "versionCode": 4,
-      "versionName": "1.0.2",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.0.2/SakuraKitsune-v1.0.2.apk",
-      "sha256": "686cc89e3a0210f6005b09509551248b713ba8efb170414e68a5eeb3d134d58e"
+      "tag": "v1.0.3",
+      "versionCode": 5,
+      "versionName": "1.0.3",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.0.3/SakuraKitsune-v1.0.3.apk",
+      "sha256": "6a834aeac449d61e2e9c34fa3c907c255adbcf96b05e8c9ee774c86b75445b4b"
     }
   }
 }
