@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T14:33:42Z",
+  "updatedAt": "2026-12-27T14:59:47Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -72,28 +72,40 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "video-v1.0.4",
-            "versionCode": 6,
-            "versionName": "1.0.4",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.4/UltraVideo-v1.0.4.apk",
-            "sha256": "49397abcb8dbe4c70beb49105846c3d9f753c3a7b58ace308c23b84d69f2d5ca",
-            "sizeBytes": null,
-            "publishedAt": null,
-            "minSdk": null,
+            "tag": "video-v1.0.5",
+            "versionCode": 8,
+            "versionName": "1.0.5",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.5/UltraVideo-v1.0.5.apk",
+            "sha256": "9c5b6bd69c90f1bd1cd4bc0941a9faf629edcd4b71352efb6fb0af24b845497d",
+            "sizeBytes": 2173041,
+            "publishedAt": "2026-12-27T14:59:31Z",
+            "minSdk": 23,
             "changelog": []
           },
-          "history": []
+          "history": [
+            {
+              "tag": "video-v1.0.4",
+              "versionCode": 6,
+              "versionName": "1.0.4",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.4/UltraVideo-v1.0.4.apk",
+              "sha256": "49397abcb8dbe4c70beb49105846c3d9f753c3a7b58ace308c23b84d69f2d5ca",
+              "sizeBytes": null,
+              "publishedAt": null,
+              "minSdk": null,
+              "changelog": []
+            }
+          ]
         },
         "beta": {
           "latest": null,
           "history": []
         }
       },
-      "tag": "video-v1.0.4",
-      "versionCode": 6,
-      "versionName": "1.0.4",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.4/UltraVideo-v1.0.4.apk",
-      "sha256": "49397abcb8dbe4c70beb49105846c3d9f753c3a7b58ace308c23b84d69f2d5ca"
+      "tag": "video-v1.0.5",
+      "versionCode": 8,
+      "versionName": "1.0.5",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/video-v1.0.5/UltraVideo-v1.0.5.apk",
+      "sha256": "9c5b6bd69c90f1bd1cd4bc0941a9faf629edcd4b71352efb6fb0af24b845497d"
     },
     "com.wolfloveanime.den": {
       "name": "den",
