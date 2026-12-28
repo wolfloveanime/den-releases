@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T14:54:43Z",
+  "updatedAt": "2026-12-28T15:27:27Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -181,23 +181,40 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "sudoku-v1.0.1",
-            "versionCode": 5,
-            "versionName": "1.0.1",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/sudoku-v1.0.1/Sudoku-v1.0.1.apk",
-            "sha256": "8446caa9c23ad3afeb8d65ee9f89c84399a2a038c3d9a3e8ca2f72a8c61c984e",
-            "sizeBytes": 915560,
-            "publishedAt": "2026-12-26T02:02:31Z",
+            "tag": "sudoku-v1.0.2",
+            "versionCode": 6,
+            "versionName": "1.0.2",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/sudoku-v1.0.2/Sudoku-v1.0.2.apk",
+            "sha256": "30f81ac644c501c7aa97bfc087ae340ead2b5edcc95d7ad1a3113dea7b6d31ec",
+            "sizeBytes": 801228,
+            "publishedAt": "2026-12-28T15:27:04Z",
             "minSdk": 26,
             "changelog": [
+              "Release-сборка уменьшена до ~0,8 МБ: R8 full mode, фильтр локалей и ресурсов, исключение лишних метаданных.",
+              "CI проверяет отсутствие `DEBUGGABLE`, debug-зависимостей и бюджет размера APK, сохраняет отчёт `apkanalyzer` и `mapping.txt`.",
+              "Ключ подписи вынесен из репозитория в секреты CI; для установки публикуется только release-APK.",
               "Заметки в клетке: все 9 кандидатов ровно помещаются в сетке 3×3 без сдвига и обрезки.",
-              "Карточки сложности выровнены по высоте, диапазоны подсказок стоят по базовой линии заголовка, цифры табличные.",
-              "Цифровая клавиатура подсвечивает цифру выбранной клетки; в режиме заметок меняется рамка клетки и цвет цифр.",
-              "Улучшены типографика и контраст сетки в тёмной теме.",
-              "Первый выпуск: четыре уровня сложности, уникальные решения, заметки, подсказки, отмена и таймер."
+              "Карточки сложности выровнены по высоте, диапазоны подсказок стоят по базовой линии заголовка, цифры табличные."
             ]
           },
           "history": [
+            {
+              "tag": "sudoku-v1.0.1",
+              "versionCode": 5,
+              "versionName": "1.0.1",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/sudoku-v1.0.1/Sudoku-v1.0.1.apk",
+              "sha256": "8446caa9c23ad3afeb8d65ee9f89c84399a2a038c3d9a3e8ca2f72a8c61c984e",
+              "sizeBytes": 915560,
+              "publishedAt": "2026-12-26T02:02:31Z",
+              "minSdk": 26,
+              "changelog": [
+                "Заметки в клетке: все 9 кандидатов ровно помещаются в сетке 3×3 без сдвига и обрезки.",
+                "Карточки сложности выровнены по высоте, диапазоны подсказок стоят по базовой линии заголовка, цифры табличные.",
+                "Цифровая клавиатура подсвечивает цифру выбранной клетки; в режиме заметок меняется рамка клетки и цвет цифр.",
+                "Улучшены типографика и контраст сетки в тёмной теме.",
+                "Первый выпуск: четыре уровня сложности, уникальные решения, заметки, подсказки, отмена и таймер."
+              ]
+            },
             {
               "tag": "sudoku-v1.0.0",
               "versionCode": 4,
@@ -220,11 +237,11 @@
           "history": []
         }
       },
-      "tag": "sudoku-v1.0.1",
-      "versionCode": 5,
-      "versionName": "1.0.1",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/sudoku-v1.0.1/Sudoku-v1.0.1.apk",
-      "sha256": "8446caa9c23ad3afeb8d65ee9f89c84399a2a038c3d9a3e8ca2f72a8c61c984e"
+      "tag": "sudoku-v1.0.2",
+      "versionCode": 6,
+      "versionName": "1.0.2",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/sudoku-v1.0.2/Sudoku-v1.0.2.apk",
+      "sha256": "30f81ac644c501c7aa97bfc087ae340ead2b5edcc95d7ad1a3113dea7b6d31ec"
     },
     "com.wolfloveanime.sakurakitsune": {
       "name": "Сакура Кицунэ",
