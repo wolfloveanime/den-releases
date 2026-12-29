@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T15:27:27Z",
+  "updatedAt": "2026-12-29T14:16:24Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -336,23 +336,40 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "carddungeon-v1.1.1",
-            "versionCode": 4,
-            "versionName": "1.1.1",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/carddungeon-v1.1.1/CardDungeon-v1.1.1.apk",
-            "sha256": "5fc7372efde9e25aca2942597285b26dae09c4d0add73b5e8bdaf2476472fade",
-            "sizeBytes": 1113363,
-            "publishedAt": "2026-12-27T14:33:26Z",
+            "tag": "carddungeon-v1.2.0",
+            "versionCode": 5,
+            "versionName": "1.2.0",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/carddungeon-v1.2.0/CardDungeon-v1.2.0.apk",
+            "sha256": "2be87e3a9d3530bf2d1b23cb9e76bf373d45b1681cd653f7fbacc397069a38a4",
+            "sizeBytes": 953743,
+            "publishedAt": "2026-12-29T14:16:04Z",
             "minSdk": 26,
             "changelog": [
-              "Релизы теперь публикуются под отдельным тегом приложения и не пересекаются с другими играми",
-              "Бой стал выбором: при слабом клинке можно сломать его (-HP, клинок 0) или принять удар (-HP, клинок остаётся)",
-              "Клинки складываются, а босс каждый ход бьёт героя, пока жив",
-              "Финал: 8 этажей и финальный босс, затем экран победы и бесконечный спуск",
-              "Монеты работают: между этажами открывается лавка (зелье, сердце, точило)"
+              "Новое детерминированное ядро: собственный RNG (SplitMix64), «Тропа» из колоды, пустые клетки-ожидания, превью каждого хода равно результату",
+              "Враги трёх видов с таймерами и периодами атак; шипы с таймером; сундуки с выбором награды; бой с выбором «сломать клинок / принять удар»",
+              "Страж этажа спит, просыпается, бьёт каждый ход; после победы даёт лечение, талисман и лестницу; 8 этажей и бесконечный спуск",
+              "4 биома (Подвал, Копи, Катакомбы, Логово) со своими весами карт и видами врагов, темы фона",
+              "8 талисманов (коготь, шарф, гребень, сапоги, жилка, шкура, клык, второе дыхание), награда 1 из 2 после стража и слот в лавке"
             ]
           },
           "history": [
+            {
+              "tag": "carddungeon-v1.1.1",
+              "versionCode": 4,
+              "versionName": "1.1.1",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/carddungeon-v1.1.1/CardDungeon-v1.1.1.apk",
+              "sha256": "5fc7372efde9e25aca2942597285b26dae09c4d0add73b5e8bdaf2476472fade",
+              "sizeBytes": 1113363,
+              "publishedAt": "2026-12-27T14:33:26Z",
+              "minSdk": 26,
+              "changelog": [
+                "Релизы теперь публикуются под отдельным тегом приложения и не пересекаются с другими играми",
+                "Бой стал выбором: при слабом клинке можно сломать его (-HP, клинок 0) или принять удар (-HP, клинок остаётся)",
+                "Клинки складываются, а босс каждый ход бьёт героя, пока жив",
+                "Финал: 8 этажей и финальный босс, затем экран победы и бесконечный спуск",
+                "Монеты работают: между этажами открывается лавка (зелье, сердце, точило)"
+              ]
+            },
             {
               "tag": "v1.1.0",
               "versionCode": 3,
@@ -391,11 +408,11 @@
           "history": []
         }
       },
-      "tag": "carddungeon-v1.1.1",
-      "versionCode": 4,
-      "versionName": "1.1.1",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/carddungeon-v1.1.1/CardDungeon-v1.1.1.apk",
-      "sha256": "5fc7372efde9e25aca2942597285b26dae09c4d0add73b5e8bdaf2476472fade"
+      "tag": "carddungeon-v1.2.0",
+      "versionCode": 5,
+      "versionName": "1.2.0",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/carddungeon-v1.2.0/CardDungeon-v1.2.0.apk",
+      "sha256": "2be87e3a9d3530bf2d1b23cb9e76bf373d45b1681cd653f7fbacc397069a38a4"
     },
     "com.sibsu.schedule": {
       "name": "СибГУ · Расписание",
