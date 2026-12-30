@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T07:52:39Z",
+  "updatedAt": "2026-12-30T08:33:39Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
@@ -59,28 +59,40 @@
       "channels": {
         "stable": {
           "latest": {
-            "tag": "v1.1.0",
-            "versionCode": 14,
-            "versionName": "1.1.0",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.1.0/UltraMusic-v1.1.0.apk",
-            "sha256": "c55c1471371e82554a8cf6d53cee8e4063f692118331d43736434d0df9b27a34",
-            "sizeBytes": null,
-            "publishedAt": null,
-            "minSdk": null,
+            "tag": "v1.2.0",
+            "versionCode": 16,
+            "versionName": "1.2.0",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.2.0/UltraMusic-v1.2.0.apk",
+            "sha256": "3fea3af455c5b5243060d499e71524070c36cbb3151462a98f9eec4dd1190884",
+            "sizeBytes": 1146286,
+            "publishedAt": "2026-12-30T08:33:18Z",
+            "minSdk": 23,
             "changelog": []
           },
-          "history": []
+          "history": [
+            {
+              "tag": "v1.1.0",
+              "versionCode": 14,
+              "versionName": "1.1.0",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.1.0/UltraMusic-v1.1.0.apk",
+              "sha256": "c55c1471371e82554a8cf6d53cee8e4063f692118331d43736434d0df9b27a34",
+              "sizeBytes": null,
+              "publishedAt": null,
+              "minSdk": null,
+              "changelog": []
+            }
+          ]
         },
         "beta": {
           "latest": null,
           "history": []
         }
       },
-      "tag": "v1.1.0",
-      "versionCode": 14,
-      "versionName": "1.1.0",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.1.0/UltraMusic-v1.1.0.apk",
-      "sha256": "c55c1471371e82554a8cf6d53cee8e4063f692118331d43736434d0df9b27a34"
+      "tag": "v1.2.0",
+      "versionCode": 16,
+      "versionName": "1.2.0",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/v1.2.0/UltraMusic-v1.2.0.apk",
+      "sha256": "3fea3af455c5b5243060d499e71524070c36cbb3151462a98f9eec4dd1190884"
     },
     "com.ultra.videoplayer": {
       "name": "Ultra Video",
