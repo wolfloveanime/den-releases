@@ -1,37 +1,55 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T14:16:24Z",
+  "updatedAt": "2026-12-30T07:52:39Z",
   "apps": {
     "ru.anicli.android": {
       "name": "AniCLI",
-      "summary": "Аниме на Android",
+      "summary": "Аниме в терминале и на Android",
       "iconUrl": "https://raw.githubusercontent.com/wolfloveanime/den-releases/main/icons/ru.anicli.android.png",
       "defaultChannel": "stable",
       "channels": {
         "stable": {
           "latest": {
-            "tag": "android-v1.2.6",
-            "versionCode": 15,
-            "versionName": "1.2.6",
-            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.6/app-release.apk",
-            "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d",
-            "sizeBytes": null,
-            "publishedAt": null,
-            "minSdk": null,
-            "changelog": []
+            "tag": "android-v1.2.7",
+            "versionCode": 16,
+            "versionName": "1.2.7",
+            "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.7/app-release.apk",
+            "sha256": "7f3d853af40d7b2bf8db8a62d9a4a809e8fdcd543fdbafcdeeb79f79f6235e36",
+            "sizeBytes": 3156015,
+            "publishedAt": "2026-12-30T07:52:18Z",
+            "minSdk": 26,
+            "changelog": [
+              "Size, startup and adaptive layout work; same signing certificate as prior production releases.",
+              "Locale filter for Android library resources: only Russian and the default fallback stay in `resources.arsc` (326 964 → 45 864 bytes in a local release build).",
+              "Cache control: OkHttp HTTP cache cap reduced from 32 MB to 8 MB; «Данные» → «Очистить кэш» now shows the current cache size and clears HTTP, Coil image and temporary caches without touching history, favorites, settings or notifications.",
+              "Library JSON and Room inbox now load off the main thread; early mutations are queued and replayed on top of the loaded snapshot.",
+              "WorkManager scheduling moved out of `Application.onCreate` to after the first frame."
+            ]
           },
-          "history": []
+          "history": [
+            {
+              "tag": "android-v1.2.6",
+              "versionCode": 15,
+              "versionName": "1.2.6",
+              "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.6/app-release.apk",
+              "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d",
+              "sizeBytes": null,
+              "publishedAt": null,
+              "minSdk": null,
+              "changelog": []
+            }
+          ]
         },
         "beta": {
           "latest": null,
           "history": []
         }
       },
-      "tag": "android-v1.2.6",
-      "versionCode": 15,
-      "versionName": "1.2.6",
-      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.6/app-release.apk",
-      "sha256": "e6085c70ae97e078630677c8cea9ffe7209becf140ea28a84037b23b36fc144d"
+      "tag": "android-v1.2.7",
+      "versionCode": 16,
+      "versionName": "1.2.7",
+      "apkUrl": "https://github.com/wolfloveanime/den-releases/releases/download/android-v1.2.7/app-release.apk",
+      "sha256": "7f3d853af40d7b2bf8db8a62d9a4a809e8fdcd543fdbafcdeeb79f79f6235e36"
     },
     "com.ultra.musicplayer": {
       "name": "Ultra Music",
